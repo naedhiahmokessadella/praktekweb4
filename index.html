@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Useless Facts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    .card-anim { transition: opacity .25s, transform .25s; }
+    .fade-out { opacity: 0; transform: translateY(10px); }
+    .fade-in { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+
+<body class="bg-gradient-to-b from-[#eef4ff] to-[#dfeaff] min-h-screen flex justify-center items-start pt-20 px-4">
+
+  <div class="text-center">
+    <div class="flex justify-center items-center gap-3 mb-4">
+      <h1 class="text-4xl font-extrabold text-slate-800 tracking-wide">
+       🤪 Random Useless Facts
+      </h1>
+    </div>
+
+    <div id="factCard"
+      class="bg-white w-[360px] md:w-[450px] mx-auto p-10 rounded-3xl shadow-xl border border-slate-200 card-anim 
+             fade-in cursor-pointer hover:shadow-2xl hover:scale-[1.02] transition">
+
+      <p id="factText" class="text-slate-700 text-lg leading-relaxed">
+        Kamu lebih kuat dari apa yang kamu pikirkan
+      </p>
+
+      <button id="btnNext"
+        class="mt-8 px-6 py-3 rounded-xl text-white font-semibold bg-gradient-to-r from-blue-500 to-indigo-500 
+               shadow-md hover:from-blue-600 hover:to-indigo-600 active:scale-95 transition flex items-center gap-2 mx-auto">
+        🔄 Fakta Lainnya
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const facts = [
+      "Langkah kecilmu hari ini bisa jadi hal besar… kayak langkah kamu masuk hidup aku.",
+      "Percaya proses… termasuk proses aku pdkt ke kamu yang nggak ada habisnya.",
+      "Semua orang mulai dari awal… aku juga mau mulai, mulai mencintaimu.",
+      "Kamu pantas dapat hal-hal baik… makanya kamu pantas dapat aku (hehe).",
+      "Hari ini susah? Tenang, ada aku yang siap bikin kamu ketawa.",
+      "Ikan apa yang bikin baper? Ikan stop loving you.",
+      "Fokus sama yang bisa kamu kontrol… tapi susah sih, soalnya aku nggak bisa kontrol perasaanku ke kamu.",
+      "Pelan-pelan nggak apa-apa… kayak jatuh cintaku ke kamu yang pelan tapi pasti.",
+      "Hati-hati ya kalau jalan… soalnya kamu hampir aja jatuh ke hati aku.",
+      "Kamu boleh capek, tapi jangan capek mencintaiku ya.",
+      "Hari ini mungkin berat, tapi kalau ada kamu sih jadi ringan.",
+      "Aku bukan hujan, tapi kalau kamu mau… aku bisa jatuh kapan aja ke hatimu.",
+      "Kamu suka lari ya? lari-lari dipiranku.",
+      "Kamu kayak indomie.. Seleraku.",
+      "Kamu nggak harus hebat setiap hari, cukup jadi alasan aku semangat tiap hari.",
+      "Istirahat dulu nggak apa-apa… asal jangan istirahat dari sayang sama aku.",
+      "Satu langkah kecil hari ini lebih baik… tapi satu senyuman kamu lebih baik bagiku.",
+      "Padaham aku belum pantun, tapi kamu udah cakep.",
+      "Nggak semua orang paham prosesmu, tapi aku paham kalau proses jatuh cintaku ke kamu udah nggak bisa berhenti.",
+      "Jangan bandingin dirimu sama orang lain… bandingin aja dirimu sama gula, sama-sama manis.",
+      "Progress kecil tetap progress… progress suka aku ke kamu udah 100%.",
+      "Kamu udah melewati banyak hal… sekarang lewatnya ke hati aku ya?"
+    ];
+
+    const factCard = document.getElementById("factCard");
+    const factText = document.getElementById("factText");
+    const btnNext = document.getElementById("btnNext");
+
+    function randomFact() {
+      factCard.classList.remove("fade-in");
+      factCard.classList.add("fade-out");
+
+      setTimeout(() => {
+        const index = Math.floor(Math.random() * facts.length);
+        factText.textContent = facts[index];
+
+        factCard.classList.remove("fade-out");
+        factCard.classList.add("fade-in");
+      }, 200);
+    }
+
+    btnNext.addEventListener("click", (e) => {
+      e.stopPropagation();
+      randomFact();
+    });
+
+    factCard.addEventListener("click", randomFact);
+  </script>
+
+</body>
+</html>
